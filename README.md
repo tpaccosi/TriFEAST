@@ -9,9 +9,9 @@ runs in your browser at `http://localhost:8501`, served by your own computer.
 
 ## Start
 
-Create an environment, `pip install -r requirements.txt`
-Unzip the data tsv (`df_food_lemm.tsv`)
-Run the app with: `streamlit run app.py`.
+- Create an environment, `pip install -r requirements.txt`
+- Unzip the data tsv (`df_food_lemm.tsv`)
+- Run the app with: `streamlit run app.py`.
 
 **To stop the app**, close the terminal window (or press `Ctrl+C` in it).
 
