@@ -4,12 +4,12 @@ An interactive app for exploring a corpus of historical English texts (recipe bo
 
 ## Running the app locally
 
-1. Download the `food_explorer` folder to your computer (clone the repository, or *Code → Download ZIP* on GitHub).
-2. The data file `df_food_clean_lemm.tsv` is zipped in the repository, unzip it before running the following code.
+1. Download the `TriFEAST` folder to your computer (clone the repository, or *Code → Download ZIP* on GitHub).
+2. The data file `df_food_lemm.tsv` is zipped in the repository, unzip it before running the following code.
 3. Open your terminal and run:
 
 ```bash
-cd yourpath/food_explorer
+cd yourpath/TriFEAST
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -21,12 +21,11 @@ Put the data files in the same folder as the app:
 
 | file | required | used for |
 |---|---|---|
-| `df_food_clean_lemm.tsv` | yes | the annotated sentences (see folder `data processing` for data format) |
+| `df_food_lemm.tsv` | yes | the annotated sentences (see folder `data processing` for data format) |
 | `metadata.tsv` | no | genre and title of each book (otherwise the genre is read from the book name, e.g. `book16__MED`) |
 | `food_categories_mapping.tsv` | no | the **Food Categories** tab (term → category map) |
 
-You can also upload them, or type their path, in the sidebar under **📁 Data**. For large files, use the
-folder or the path: browser uploads are limited to 200 MB by default.
+You can also upload them, or type their path, in the sidebar under **📁 Data**. 
 
 To end the session and close the browser use `Ctrl+C`.
 
@@ -39,7 +38,7 @@ Every sentence in the corpus can contain food terms in different **roles**:
 | **Food (mentioned)** | any mention of a food | *take some **salt**…* |
 | **Remedy** (`CURE_Food_Treatment`) | the food is used to treat something | *…**rhubarb** is good for the stomach* |
 | **Preserved** (`PR_Food_Patient`) | the food is being preserved | *to pot **beef**…* |
-| **Preserving medium** (`PR_Medium`) | what it is preserved in / with | *…cover it with **brine*** |
+| **Preserving Medium** (`PR_Medium`) | what it is preserved in / with | *…cover it with **brine*** |
 | **Ingredient / product** (cooking) | what goes into a dish / the dish that comes out | ***flour** … to make a **pudding*** |
 
 Around the foods, the annotation also marks **descriptors** (*fresh*, *bitter*, *dried*…), **verbs** (*boil*,
@@ -74,7 +73,7 @@ The sidebar filters apply to **every tab**:
 
 ## What you can explore
 
-### 🔎 One food — everything about a single food
+### Explore A Food — everything about a single food
 
 Pick a food from the list (the number in brackets is how many sentences it occurs in) or type any word in the
 free box. You get:
@@ -97,7 +96,7 @@ free box. You get:
 - **Sentences**: the actual text, with book, genre and year. You can filter with a regex, sort by year, and
   download all of them as TSV.
 
-### 📈 Compare foods — several foods side by side
+### Compare Foods — several foods side by side
 
 Choose a set of foods (default: meat, sugar, salt, pepper, oil, vinegar, ginger) and a role:
 
@@ -107,7 +106,7 @@ Choose a set of foods (default: meat, sugar, salt, pepper, oil, vinegar, ginger)
   being medicine while staying common in the kitchen (or the reverse);
 - the table of values, downloadable.
 
-### 🕸️ Food network — which foods go together
+### Food Network — which foods go together
 
 A map of the foods that occur **in the same sentences**. Each dot is a food (bigger = more frequent), each line a
 strong link; foods that are often used together end up close to each other and form **groups**: e.g. the sweet
@@ -132,7 +131,7 @@ foods of a remedy.
 Like all the other tabs, the network follows the sidebar filters: move the **Years** slider or change the
 **Genres** to see how the groups change (e.g. medical texts vs recipe books, 17th vs 18th century).
 
-### 🏆 Rankings — what is most frequent / most typical
+### Rankings — what is most frequent / most typical
 
 Choose **any label** (foods, remedies, preserved foods, media, ingredients, products, diseases, verbs,
 descriptors…) and get the top N terms:
@@ -143,14 +142,14 @@ descriptors…) and get the top N terms:
 - a summary table with `term (occurrences · books)`: a term that is frequent but occurs in only one book is
   probably a quirk of that book, not a trend.
 
-### 🩺 Cure — foods as remedies
+### Cure — foods as remedies
 
 - **Remedy × disease heatmap**: which foods are used for which afflictions (same sentence). Choose how many rows
   and columns, or pick specific foods. With *% per row*, each food shows how its remedy uses are distributed
   across diseases.
 - **One disease**: pick an affliction to see which foods are prescribed for it and how often it appears over time.
 
-### 🍳 Cooking — what is made with what
+### Cooking — what is made with what
 
 - **Ingredient × product heatmap**: which ingredients are used for which dishes (same sentence): what is made
   with flour, eggs, butter… Choose how many rows and columns, or pick specific ingredients. With *% per row*,
@@ -160,7 +159,7 @@ descriptors…) and get the top N terms:
 - **Start from a product**: the same, the other way round: the ingredients of a dish (e.g. *pudding*, *cake*)
   and how the recipe changes over time.
 
-### 🫙 Preservation — what is preserved, in what, and how
+### Preservation — what is preserved, in what, and how
 
 Three ways in:
 
@@ -170,7 +169,7 @@ Three ways in:
 - **Start from a medium**: which foods are preserved in it, and when.
 - **Overview**: preserved food × medium heatmap, and how media and preserved foods change over time.
 
-### 📚 Genres — how the corpus is made up
+### Genres — how the corpus is made up
 
 - Table per genre: books, sentences, time span, and the share of the largest book (to spot genres dominated by
   a single text).
@@ -180,7 +179,7 @@ Three ways in:
 - **Characteristic terms of each genre** for any label: e.g. which foods, verbs or diseases are most typical of
   medical texts compared with recipe books.
 
-### 🧺 Food Categories — the bigger picture
+### Food Categories — the bigger picture
 
 Single foods are many and sparse. Here each food is grouped into a **category** (vegetables, fruit, meat, fish,
 herbs & spices, dairy…), for any role:
@@ -191,7 +190,7 @@ herbs & spices, dairy…), for any role:
 - food mix by genre;
 - the most frequent terms inside one category (useful to check what a category actually contains).
 
-### 📉 Long tail — head, mid and tail
+### Long tail — head, mid and tail
 
 Most terms occur only once or a few times. This tab splits the terms of any label into three **zones**, by their
 share of the occurrences (sentences) in the current selection, most frequent first:
@@ -218,11 +217,11 @@ Like every tab, it follows the sidebar filters, including the cap of sentences p
 
 ## Example: *salt*
 
-1. **🔎 One food** → choose **salt**.
+1. **A food** → choose **salt**.
    The key figures tell you in how many sentences and books it occurs, and what share of those are as a preserved
    food or as a remedy. The *by role* chart shows whether salt appears mostly as a generic mention or as an
    ingredient; the *by genre* chart shows where it is most frequent.
-2. Still in **One food**, under **What it occurs with**, switch to *specificity*. The **verbs** panel shows the
+2. Still in **A food**, under **What it occurs with**, switch to *specificity*. The **verbs** panel shows the
    actions typical of salt (e.g. preserving verbs rather than generic cooking verbs), the **descriptors** panel
    how it is described, the **other foods** panel what it is typically combined with.
 3. Under **How it is described over time**, choose the verbs: do the actions around salt change from one period
@@ -232,17 +231,17 @@ Like every tab, it follows the sidebar filters, including the cap of sentences p
 5. Salt is often not the thing preserved but **what you preserve with**: go to **🫙 Preservation** → *a medium*
    → **salt**. You see which foods are salted (meat, fish, butter…), how this changes over time, and which
    verbs are used.
-6. Compare with the alternatives: **📈 Compare foods** → salt, sugar, vinegar, with role *Preserving medium*.
+6. Compare with the alternatives: **Compare foods** → salt, sugar, vinegar, with role *Preserving medium*.
    One line each: does sugar gain ground on salt in later periods?
 7. Narrow the question: in the sidebar keep only the **preservation** and **household** genres, or move the
    **Years** slider to a single century. Every chart updates to the new selection.
 8. **🕸️ Food network** → *Focus on one food* → **salt**: the foods it is used with, grouped. Pick a pair
    (e.g. salt + beef) to read the sentences behind the link.
-9. Finally, **🏆 Rankings** → label *Preserving medium*, split by *century*, measure *characteristic terms*:
+9. Finally, **Rankings** → label *Preserving medium*, split by *century*, measure *characteristic terms*:
    which media are typical of each century.
 
 The same path works for any food: e.g. *ginger* (spice → remedy), *lemon* (remedy for scurvy), *beef* (as a
-preserved food). For cooking, try *flour* or *egg* as an ingredient in **🍳 Cooking**, or *pudding*
+preserved food). For cooking, try *flour* or *egg* as an ingredient in **Cooking**, or *pudding*
 as a product, to see how a dish is made in different periods.
 
 ## Notes
