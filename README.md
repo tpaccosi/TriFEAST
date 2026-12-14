@@ -15,7 +15,7 @@ runs in your browser at `http://localhost:8501`, served by your own computer.
 
 **To stop the app**, close the terminal window (or press `Ctrl+C` in it).
 
-## What is in the folder
+## What is in the folder TriFEAST
 
 | file | what it is |
 |---|---|
@@ -28,9 +28,12 @@ runs in your browser at `http://localhost:8501`, served by your own computer.
 | `.streamlit/config.toml` | app settings|
 | `assets/` | logos shown in the app |
 
+## Extract your own data with food models 
+In the folder `model`, you will find the code necessary to extract the food-related data. We will release the models in Zenodo or Github upon acceptance. 
+
 ## Using your own data
 
-Replace `df_food_lemm.tsv` with your file (same format, see `data_preprocessing_eng/` in the repository)
+Replace `df_food_lemm.tsv` with your own model output (same format, use `data_preprocessing_eng/`)
 or enter its path in the sidebar under **📁 Data**. To use a different `metadata.tsv` or category map, replace
 the files or enter their paths in the same place.
 
