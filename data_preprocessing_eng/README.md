@@ -100,13 +100,7 @@ next to the lemmatized ones: look at it before using the `_lemma` columns.
 
 ## Step 3 — explore
 
-The final file can be opened with:
-
-- the **Food Explorer** app (`food_explorer/`): in the sidebar, under **📁 Data**, enter the path of
-  `df_food_lemm.tsv` (the app looks for `df_food_clean_lemm.tsv` by default, so you can also rename the file).
-  Turn on **Use the _lemma columns** to work on the lemmatized labels;
-- the exploration notebooks (`food_genre_exploration_real.ipynb`, `long_tail_exploration.ipynb`): set the
-  file name in their settings cell.
+The final file can be opened with **TriFEAST**.
 
 ## Running it on new books
 
