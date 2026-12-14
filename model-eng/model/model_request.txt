@@ -1,0 +1,3 @@
+The fine-tuned MacBERTh (model.pt) and mBERT models are available upon request (email: teresa.paccosi@dh.huc.knaw.nl).
+
+The fine-tuning setting is documented in (paper under review).
