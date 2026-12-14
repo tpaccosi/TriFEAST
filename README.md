@@ -1,7 +1,6 @@
-# Food Explorer — local
+# TriFEAST
 
-The Food Explorer app with its data, ready to run on your own computer. Nothing is sent anywhere: the app
-runs in your browser at `http://localhost:8501`, served by your own computer.
+The TriFEAST app with its data is ready to run on your own computer.The app runs in local at `http://localhost:8501`.
 
 ## What you need
 
