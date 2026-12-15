@@ -1,4 +1,3 @@
-"""Term normalization — copied unchanged from food_genre_exploration_real.ipynb (section 2)."""
 import re
 
 NORMALIZE = True
